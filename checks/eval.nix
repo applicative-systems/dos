@@ -39,32 +39,6 @@
     ) "kde accepts empty passwords";
     pkgs.runCommand "konf-5-1-plasma" { } "touch $out";
 
-  # With KONF.2.2 exempted, the KONF.4.4 lockout guard accepts any key type.
-  konf-4-4-ed25519-with-2-2-exempt =
-    let
-      eval = helpers.evalSystem system [
-        self.nixosModules.default
-        {
-          grundschutz.requirements = {
-            "KONF.2.2" = {
-              enable = true;
-              exempt = "test";
-            };
-            "KONF.4.4".enable = true;
-          };
-          services.openssh.enable = true;
-          users.users.alice = {
-            isNormalUser = true;
-            extraGroups = [ "wheel" ];
-            openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAPlaceholder alice@example" ];
-          };
-        }
-      ];
-      failed = helpers.failedAssertions "KONF." eval;
-    in
-    assert lib.assertMsg (failed == [ ]) (lib.concatStringsSep "\n" failed);
-    pkgs.runCommand "konf-4-4-ed25519-with-2-2-exempt" { } "touch $out";
-
   # The whole profile must evaluate without any KONF assertion firing on an
   # ordinary configuration: requirements must not contradict each other.
   profile-konf-normal-sdt =
@@ -136,3 +110,40 @@
     ) "udisks2 mounts are not noexec";
     pkgs.runCommand "profile-konf-normal-sdt-desktop" { } "touch $out";
 }
+//
+  lib.mapAttrs'
+    (
+      variant: relax:
+      let
+        name = "konf-4-4-ed25519-with-2-2-${variant}";
+        eval = helpers.evalSystem system [
+          self.nixosModules.default
+          {
+            grundschutz.requirements = {
+              "KONF.2.2" = {
+                enable = true;
+              }
+              // relax;
+              "KONF.4.4".enable = true;
+            };
+            services.openssh.enable = true;
+            users.users.alice = {
+              isNormalUser = true;
+              extraGroups = [ "wheel" ];
+              openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAPlaceholder alice@example" ];
+            };
+          }
+        ];
+        failed = helpers.failedAssertions "KONF." eval;
+      in
+      lib.nameValuePair name (
+        assert lib.assertMsg (failed == [ ]) (lib.concatStringsSep "\n" failed);
+        pkgs.runCommand name { } "touch $out"
+      )
+    )
+    # With KONF.2.2 exempted, or its key type rule lifted, the KONF.4.4 lockout
+    # guard accepts any key type.
+    {
+      exempt.exempt = "test";
+      relaxed.restrictKeyTypes = false;
+    }

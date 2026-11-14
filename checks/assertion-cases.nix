@@ -8,6 +8,14 @@
     enable = true;
     settings.Ciphers = [ "3des-cbc" ];
   };
+  # lifting the key type rule keeps the transport algorithms
+  "KONF.2.2/relaxed" = {
+    grundschutz.requirements."KONF.2.2".restrictKeyTypes = false;
+    services.openssh = {
+      enable = true;
+      settings.Ciphers = [ "3des-cbc" ];
+    };
+  };
   "KONF.2.3".users.users.alice = {
     isNormalUser = true;
     initialPassword = "changeme";

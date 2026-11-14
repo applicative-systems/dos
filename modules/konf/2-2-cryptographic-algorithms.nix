@@ -12,11 +12,36 @@
 #  - Ed25519/Curve25519 and RSA are NOT in the TR, so they are rejected.
 #  - Host keys: ECDSA only. Rekey after 1 GB or 1 h (TR section 3.3.1).
 # Applies to sshd (when enabled) and to the ssh client.
+# restrictKeyTypes = false lifts the key type rules (host keys and accepted
+# public keys, on both sides) and keeps KEX, ciphers, MACs and rekeying: many
+# SSH servers, GitHub included, negotiate Ed25519 host keys, and existing user
+# keys are often Ed25519 or RSA. A warning keeps the deviation visible.
 import ../../lib/mkRequirement.nix {
   id = "KONF.2.2";
+
+  options = lib: {
+    restrictKeyTypes = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Limit host keys and accepted public keys (sshd and ssh client) to the
+        ECDSA types of TR-02102-4. When false, only key exchange, ciphers,
+        MACs and rekeying are restricted, and a warning is emitted.
+      '';
+    };
+  };
+
   apply =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      cfg,
+      ...
+    }:
     let
+      # items about key types, lifted by restrictKeyTypes = false
+      keyType = item: item // { when = cfg.restrictKeyTypes; };
+
       allowed = {
         kex = [
           "diffie-hellman-group-exchange-sha256"
@@ -81,13 +106,13 @@ import ../../lib/mkRequirement.nix {
         (listItem (server ++ [ "KexAlgorithms" ]) allowed.kex)
         (listItem (server ++ [ "Ciphers" ]) allowed.ciphers)
         (listItem (server ++ [ "Macs" ]) allowed.macs)
-        (csvItem (server ++ [ "HostKeyAlgorithms" ]) allowed.hostKey)
-        (csvItem (server ++ [ "PubkeyAcceptedAlgorithms" ]) allowed.pubkey)
+        (keyType (csvItem (server ++ [ "HostKeyAlgorithms" ]) allowed.hostKey))
+        (keyType (csvItem (server ++ [ "PubkeyAcceptedAlgorithms" ]) allowed.pubkey))
         {
           path = server ++ [ "RekeyLimit" ];
           value = "1G 1h";
         }
-        {
+        (keyType {
           path = [
             "services"
             "openssh"
@@ -102,15 +127,15 @@ import ../../lib/mkRequirement.nix {
           ];
           ok = keys: lib.all (k: k.type == "ecdsa") keys;
           expect = "ECDSA keys only";
-        }
+        })
       ];
 
       clientItems = [
         (listItem (client ++ [ "kexAlgorithms" ]) allowed.kex)
         (listItem (client ++ [ "ciphers" ]) allowed.ciphers)
         (listItem (client ++ [ "macs" ]) allowed.macs)
-        (listItem (client ++ [ "hostKeyAlgorithms" ]) allowed.hostKey)
-        (listItem (client ++ [ "pubkeyAcceptedKeyTypes" ]) allowed.pubkey)
+        (keyType (listItem (client ++ [ "hostKeyAlgorithms" ]) allowed.hostKey))
+        (keyType (listItem (client ++ [ "pubkeyAcceptedKeyTypes" ]) allowed.pubkey))
       ];
 
       enforce =
@@ -128,5 +153,10 @@ import ../../lib/mkRequirement.nix {
       sshd.settings
       # Conditioning the settings on services.openssh.enable would recurse.
       { assertions = lib.optionals config.services.openssh.enable sshd.assertions; }
+      {
+        warnings = lib.optional (
+          !cfg.restrictKeyTypes
+        ) "Grundschutz++ KONF.2.2: SSH key types are not restricted to ECDSA (restrictKeyTypes = false).";
+      }
     ];
 }

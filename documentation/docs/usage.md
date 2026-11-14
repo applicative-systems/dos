@@ -43,6 +43,9 @@ It needs the same input as `konf-normal-sdt`. Settings that desktops commonly ad
 
 ```nix
 grundschutz.requirements = {
+  # keep KEX/cipher/MAC rules, allow Ed25519/RSA host and user keys
+  # (most servers you connect to, GitHub included, use Ed25519 host keys)
+  "KONF.2.2".restrictKeyTypes = false;
   "KONF.2.4".keepServices = [ "bluetooth" "printing" "avahi" ];
   "KONF.2.5".allowDirty = true; # rebuilding from an uncommitted working tree
   "KONF.6.4".privilegeEscalation = "run0";
