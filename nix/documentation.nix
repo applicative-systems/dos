@@ -22,14 +22,14 @@ let
     # documentation/ is copied to the store alone: replace the symlink
     rm docs/assets/logo.svg
     cp ${../assets/dos-logo-gradient.svg} docs/assets/logo.svg
-    cp ${self'.packages.docs}/KONF.*.md docs/requirements/
+    cp ${self'.packages.docs}/[A-Z]*.[0-9]*.md docs/requirements/
     cp ${self'.packages.docs}/README.md docs/requirements/index.md
-    # awesome-pages: natural order (KONF.7.9 before KONF.7.10)
+    # awesome-pages: natural order (KONF.7.9 before KONF.7.10), groups A-Z
     {
       echo "title: Requirements"
       echo "nav:"
       echo "  - index.md"
-      (cd docs/requirements && ls KONF.*.md | sort -V | sed 's/^/  - /')
+      (cd docs/requirements && ls [A-Z]*.[0-9]*.md | sort -V | sed 's/^/  - /')
     } > docs/requirements/.pages
 
     {

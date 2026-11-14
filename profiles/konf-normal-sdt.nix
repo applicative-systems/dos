@@ -12,6 +12,8 @@
 #   centrally (CI, colmena, deploy-rs)
 # KONF.3.1 enables the TPM2 stack; exempt it on hardware without TPM.
 # KONF.7.9 limits the Nix daemon to root and wheel.
+# BER.3.12 locks GNOME/Plasma sessions after 15 idle minutes (timeout); other
+# display manager setups need their own lock and an exemption.
 { lib, ... }:
 {
   imports = [ ../modules ];
@@ -34,5 +36,7 @@
     "KONF.7.16".enable = lib.mkDefault true;
     "KONF.8.1".enable = lib.mkDefault true;
     "KONF.8.2".enable = lib.mkDefault true;
+    # BER.3.12 only acts on graphical sessions (GNOME, Plasma 6).
+    "BER.3.12".enable = lib.mkDefault true;
   };
 }

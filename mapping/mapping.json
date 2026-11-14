@@ -1,4 +1,10 @@
 {
+  "BER.3.12": {
+    "status": "partial",
+    "modules": ["modules/ber/3-12-inactivity-lock.nix"],
+    "tests": ["tests/ber-3-12.nix"],
+    "rationale": "Graphical sessions lock after `timeout` minutes (default 15, the upper end of the 5-15 minutes in the guidance), and users cannot change that: GNOME via locked dconf keys (idle-delay, lock-enabled, lock-delay 0), Plasma 6 via an immutable [$i] group in /etc/xdg/kscreenlockerrc (Autolock, Timeout, LockOnResume). A display manager without GNOME or Plasma fails evaluation. Not covered: text consoles and SSH sessions, other desktops started from the same display manager."
+  },
   "KONF.1.1": {
     "status": "manual",
     "rationale": "Process/policy for configuration management. The flake repo with review and CI is the technical foundation, but the policy itself is organizational."
@@ -133,7 +139,7 @@
     "status": "partial",
     "modules": ["modules/konf/5-1-system-authentication.nix"],
     "tests": [],
-    "rationale": "Every login must authenticate: users.allowNoPasswordLogin false, no console autologin, no user with an empty hashed password, no PAM service accepting empty passwords. The login PAM service is forced to false because NixOS enables it by default, and so is the Plasma 6 screen locker (PAM service kde) while Plasma is enabled. Covered by the eval assertion test and the profile check only: NixOS VM tests cannot enable it, since the test driver uses an empty root password. Screen lock and MFA are not covered (BER.5.9)."
+    "rationale": "Every login must authenticate: users.allowNoPasswordLogin false, no console autologin, no user with an empty hashed password, no PAM service accepting empty passwords. The login PAM service is forced to false because NixOS enables it by default, and so is the Plasma 6 screen locker (PAM service kde) while Plasma is enabled. Covered by the eval assertion test and the profile check only: NixOS VM tests cannot enable it, since the test driver uses an empty root password. The screen lock is BER.3.12; MFA (BER.5.9) is not covered."
   },
   "KONF.5.2": {
     "status": "manual",

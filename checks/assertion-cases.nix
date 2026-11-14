@@ -4,6 +4,8 @@
 # (enforced by the consistency check).
 { lib }:
 {
+  # a display manager without GNOME or Plasma: nothing would lock the screen
+  "BER.3.12".services.displayManager.enable = true;
   "KONF.2.2".services.openssh = {
     enable = true;
     settings.Ciphers = [ "3des-cbc" ];

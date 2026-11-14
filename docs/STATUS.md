@@ -26,13 +26,97 @@ Controls without a mapping entry are `unmapped` (not yet triaged). Only groups w
 | GEB | Gebäudemanagement | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 46 |
 | SENS | Sensibilisierung | 76 | 0 | 0 | 0 | 0 | 0 | 0 | 76 |
 | ARCH | Architektur | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 30 |
-| BER | Berechtigung | 79 | 0 | 0 | 0 | 0 | 0 | 0 | 79 |
+| BER | Berechtigung | 79 | 0 | 1 | 0 | 0 | 0 | 0 | 78 |
 | NOT | Notfallplanung | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 |
 | DET | Detektion | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 42 |
 | REA | Sicherheitsvorfallsbehandlung | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
 | KONF | Konfiguration | 113 | 1 | 17 | 11 | 18 | 9 | 57 | 0 |
 | DEV | Entwicklung | 29 | 0 | 0 | 0 | 0 | 0 | 0 | 29 |
-| **all** | | **652** | 1 | 17 | 11 | 18 | 9 | 57 | 539 |
+| **all** | | **652** | 1 | 18 | 11 | 18 | 9 | 57 | 538 |
+
+## BER: Berechtigung
+
+| ID | Level | Status | Title | Modules | Tests | Notes |
+|---|---|---|---|---|---|---|
+| BER.1.1 | normal-SdT | unmapped | Verfahren und Regelungen |  |  |  |
+| BER.1.2 | normal-SdT | unmapped | Regelmäßige Überprüfung |  |  |  |
+| BER.1.3 | normal-SdT | unmapped | Inventar Authentifizierungs- und Autorisierungssysteme |  |  |  |
+| BER.1.4 | normal-SdT | unmapped | Inventar der Berechtigungen |  |  |  |
+| BER.2.1 | normal-SdT | unmapped | Person-Identität |  |  |  |
+| BER.2.2 | normal-SdT | unmapped | Einschränkung |  |  |  |
+| BER.2.3 | normal-SdT | unmapped | Stammdatenprüfung |  |  |  |
+| BER.2.4 | normal-SdT | unmapped | Protokollierung von Stammdatenänderungen |  |  |  |
+| BER.2.5 | normal-SdT | unmapped | Deaktivierung bei Weggang |  |  |  |
+| BER.2.6 | normal-SdT | unmapped | Löschen nach Fristablauf |  |  |  |
+| BER.3.1 | normal-SdT | unmapped | Zentrales Management |  |  |  |
+| BER.3.2 | normal-SdT | unmapped | Autorisierung neuer Zugangskonten |  |  |  |
+| BER.3.3 | normal-SdT | unmapped | Einschränkung des Managements |  |  |  |
+| BER.3.4 | normal-SdT | unmapped | Protokollierung von Änderungen |  |  |  |
+| BER.3.5 | normal-SdT | unmapped | Identität-Zugangskonto |  |  |  |
+| BER.3.6 | normal-SdT | unmapped | Privilegierte Zugangskonten |  |  |  |
+| BER.3.7 | normal-SdT | unmapped | Single-Sign-On |  |  |  |
+| BER.3.8 | normal-SdT | unmapped | Hinweise bei Anmeldefehlern |  |  |  |
+| BER.3.9 | normal-SdT | unmapped | Ereignisgesteuerte Deaktivierung |  |  |  |
+| BER.3.10 | normal-SdT | unmapped | Anmeldeversuchsgrenze am System |  |  |  |
+| BER.3.11 | normal-SdT | unmapped | Anmeldeversuchsgrenze an der Anwendung |  |  |  |
+| BER.3.12 | normal-SdT | partial | Systemsperre bei Inaktivität | [`modules/ber/3-12-inactivity-lock.nix`](../modules/ber/3-12-inactivity-lock.nix) | [`tests/ber-3-12.nix`](../tests/ber-3-12.nix) | Graphical sessions lock after `timeout` minutes (default 15, the upper end of the 5-15 minutes in the guidance), and users cannot change that: GNOME via locked dconf keys (idle-delay, lock-enabled, lock-delay 0), Plasma 6 via an immutable [$i] group in /etc/xdg/kscreenlockerrc (Autolock, Timeout, LockOnResume). A display manager without GNOME or Plasma fails evaluation. Not covered: text consoles and SSH sessions, other desktops started from the same display manager. |
+| BER.3.13 | normal-SdT | unmapped | Sperre der Anwendung bei Inaktivität |  |  |  |
+| BER.3.14 | normal-SdT | unmapped | Kein Recycling von Zugängen |  |  |  |
+| BER.3.15 | normal-SdT | unmapped | Zugang löschen nach Fristablauf |  |  |  |
+| BER.3.16 | normal-SdT | unmapped | Keine Gruppenkonten |  |  |  |
+| BER.3.17 | normal-SdT | unmapped | Gruppenkonten - MFA |  |  |  |
+| BER.3.18 | normal-SdT | unmapped | Gruppenkonten - Wechsel dokumentieren |  |  |  |
+| BER.3.19 | normal-SdT | unmapped | Gruppenkonten - Passwortwechsel bei Weggang |  |  |  |
+| BER.3.20 | normal-SdT | unmapped | Zwischenspeicherung von Zugangsdaten |  |  |  |
+| BER.3.21 | normal-SdT | unmapped | Dienstekonten |  |  |  |
+| BER.3.22 | erhöht | unmapped | Notfallzugang |  |  |  |
+| BER.3.23 | normal-SdT | unmapped | Notfallzugang Verzeichnisdienst |  |  |  |
+| BER.3.24 | erhöht | unmapped | Alternative Authentifizierung am IT-System |  |  |  |
+| BER.3.25 | erhöht | unmapped | Alternative Authentifizierung an der Anwendung |  |  |  |
+| BER.4.1 | normal-SdT | unmapped | Prinzip der geringsten Berechtigungen |  |  |  |
+| BER.4.2 | normal-SdT | unmapped | Autorisierung von Berechtigungen |  |  |  |
+| BER.4.3 | normal-SdT | unmapped | Begründung von Berechtigungen |  |  |  |
+| BER.4.4 | normal-SdT | unmapped | Überprüfung von Berechtigungen |  |  |  |
+| BER.4.5 | normal-SdT | unmapped | Systemfunktionen ohne Authentifizierung |  |  |  |
+| BER.4.6 | normal-SdT | unmapped | Anwendungsfunktionen ohne Authentifizierung |  |  |  |
+| BER.4.7 | erhöht | unmapped | IT-System-Zugangskonto |  |  |  |
+| BER.4.8 | normal-SdT | unmapped | Entzug von Berechtigungen |  |  |  |
+| BER.5.1 | normal-SdT | unmapped | Ausgabe, Registrierung und Zuordnung |  |  |  |
+| BER.5.2 | normal-SdT | unmapped | Zurücksetzung und Ersetzung von Authentifizierungsmitteln |  |  |  |
+| BER.5.3 | normal-SdT | unmapped | Vorgehensweise zum Widerruf |  |  |  |
+| BER.5.4 | normal-SdT | unmapped | Nur etablierte Kryptographie |  |  |  |
+| BER.5.5 | normal-SdT | unmapped | Deaktivierung einfacher Biometrie auf IT-Systemen |  |  |  |
+| BER.5.6 | normal-SdT | unmapped | Vorkonfigurierte Authentisierungsmittel von IT-Systemen |  |  |  |
+| BER.5.7 | normal-SdT | unmapped | Vorkonfigurierte Authentisierungsmittel von Anwendungen |  |  |  |
+| BER.5.8 | normal-SdT | unmapped | Mehr-Faktor-Authentisierung am Perimeter |  |  |  |
+| BER.5.9 | normal-SdT | unmapped | Mehr-Faktor-Authentisierung für weitreichende Berechtigungen |  |  |  |
+| BER.5.10 | normal-SdT | unmapped | Zugriffsbeschränkung pro IT-System |  |  |  |
+| BER.5.11 | normal-SdT | unmapped | Zugriffsbeschränkung pro Anwendung |  |  |  |
+| BER.5.12 | erhöht | unmapped | Zugang nur durch zwei Personen |  |  |  |
+| BER.5.13 | normal-SdT | unmapped | Identität vor Zurücksetzung und Ersetzung |  |  |  |
+| BER.5.14 | normal-SdT | unmapped | Kompromittierte Authentifizierungsmittel |  |  |  |
+| BER.6.1 | normal-SdT | unmapped | Passwortmanager |  |  |  |
+| BER.6.2 | normal-SdT | unmapped | Blockieren von Passwort Recycling |  |  |  |
+| BER.6.3 | normal-SdT | unmapped | Trivialpasswörter |  |  |  |
+| BER.6.4 | normal-SdT | unmapped | Kriterien für die Qualität von Passwörtern |  |  |  |
+| BER.6.5 | normal-SdT | unmapped | Anlassbezogene Passwortwechsel |  |  |  |
+| BER.6.6 | normal-SdT | unmapped | Monitoring von Zugangsdaten |  |  |  |
+| BER.7.1 | normal-SdT | unmapped | Etablierte Algorithmen bei der Schlüsselerzeugung |  |  |  |
+| BER.7.2 | normal-SdT | unmapped | Schlüssellänge |  |  |  |
+| BER.7.3 | normal-SdT | unmapped | Verzeichnis öffentlicher Schlüssel |  |  |  |
+| BER.7.4 | normal-SdT | unmapped | Erzeugung auf sicheren IT-Systemen |  |  |  |
+| BER.7.5 | normal-SdT | unmapped | Kriterien für die Qualität von Zufallszahlen |  |  |  |
+| BER.7.6 | normal-SdT | unmapped | Etablierte Algorithmen beim Transport |  |  |  |
+| BER.7.7 | erhöht | unmapped | Kein Transport privater Schlüssel |  |  |  |
+| BER.7.8 | normal-SdT | unmapped | Etablierte Algorithmen bei der Schlüsselnutzung |  |  |  |
+| BER.7.9 | normal-SdT | unmapped | Zweckbindung |  |  |  |
+| BER.7.10 | normal-SdT | unmapped | Abgelaufene Schlüssel |  |  |  |
+| BER.7.11 | normal-SdT | unmapped | Integrität |  |  |  |
+| BER.7.12 | normal-SdT | unmapped | Authentizität |  |  |  |
+| BER.7.13 | normal-SdT | unmapped | Gültigkeit |  |  |  |
+| BER.7.14 | normal-SdT | unmapped | Schlüssel vor Ablauf prüfen |  |  |  |
+| BER.7.15 | normal-SdT | unmapped | Vorgehensweise nach Nutzung |  |  |  |
+| BER.7.16 | normal-SdT | unmapped | Vorgaben für die Schlüsselbeglaubigung |  |  |  |
 
 ## KONF: Konfiguration
 
@@ -65,7 +149,7 @@ Controls without a mapping entry are `unmapped` (not yet triaged). Only groups w
 | KONF.4.3 | normal-SdT | partial | Authentifizierung von Fernwartungsfunktionen | [`modules/konf/4-3-remote-maintenance-authentication.nix`](../modules/konf/4-3-remote-maintenance-authentication.nix) | [`tests/konf-ssh.nix`](../tests/konf-ssh.nix) | SSH only. Public key authentication only; password, keyboard-interactive, empty-password and host-based authentication are off. Other remote maintenance protocols (RDP, SNMP, vendor tools) are not covered. |
 | KONF.4.4 | normal-SdT | partial | Einschränkung von Fernwartungsfunktionen | [`modules/konf/4-4-remote-maintenance-restriction.nix`](../modules/konf/4-4-remote-maintenance-restriction.nix) | [`tests/konf-ssh.nix`](../tests/konf-ssh.nix) | SSH only. No root login, login restricted to allowGroups (default wheel), TCP/agent/X11 forwarding, gateway ports and tunnels off unless allowForwarding is set. Deploy tools need a normal admin user with sudo instead of root. Lockout guard: evaluation fails if no user in allowGroups has an authorized key (ECDSA when KONF.2.2 is on). |
 | KONF.4.5 | normal-SdT | partial | Zeitquellen | [`modules/konf/4-5-time-sources.nix`](../modules/konf/4-5-time-sources.nix) | [`tests/konf-4-5.nix`](../tests/konf-4-5.nix) | Authorized time sources are listed in allowedTimeServers (no default). networking.timeServers and timesyncd NTP=/FallbackNTP= are set to it; timesyncd, chrony and ntpd are asserted to use only listed servers. Not covered: NTP servers from DHCP (networkd UseNTP, dhcpcd), ntpd-rs custom sources, authenticated NTP (NTS). |
-| KONF.5.1 | normal-SdT | partial | Authentifizierung am System | [`modules/konf/5-1-system-authentication.nix`](../modules/konf/5-1-system-authentication.nix) |  | Every login must authenticate: users.allowNoPasswordLogin false, no console autologin, no user with an empty hashed password, no PAM service accepting empty passwords. The login PAM service is forced to false because NixOS enables it by default, and so is the Plasma 6 screen locker (PAM service kde) while Plasma is enabled. Covered by the eval assertion test and the profile check only: NixOS VM tests cannot enable it, since the test driver uses an empty root password. Screen lock and MFA are not covered (BER.5.9). |
+| KONF.5.1 | normal-SdT | partial | Authentifizierung am System | [`modules/konf/5-1-system-authentication.nix`](../modules/konf/5-1-system-authentication.nix) |  | Every login must authenticate: users.allowNoPasswordLogin false, no console autologin, no user with an empty hashed password, no PAM service accepting empty passwords. The login PAM service is forced to false because NixOS enables it by default, and so is the Plasma 6 screen locker (PAM service kde) while Plasma is enabled. Covered by the eval assertion test and the profile check only: NixOS VM tests cannot enable it, since the test driver uses an empty root password. The screen lock is BER.3.12; MFA (BER.5.9) is not covered. |
 | KONF.5.2 | normal-SdT | manual | Keine Mehrfachanmeldung |  |  | Guidance is about users being logged in with several identities at once; no config-level rule on a server. Revisit if desktop scope is added. |
 | KONF.6.1 | normal-SdT | planned | Minimal erforderliche Berechtigungen für Anwendungen |  |  | Minimal privileges for applications: systemd sandboxing defaults for services we manage, plus AppArmor. Large; split per service later. |
 | KONF.6.2 | normal-SdT | deferred | Gemeinsam genutzte Verzeichnisse |  |  | File server role only; handle in a role-specific module (Samba/NFS). |
@@ -154,6 +238,6 @@ Controls without a mapping entry are `unmapped` (not yet triaged). Only groups w
 
 ## Groups without a table
 
-These groups have no implemented, partial or planned control, so their controls are not listed individually (see the summary for counts): GC, STM, UMS, VRB, PERF, RISK, ASST, PERS, BES, DLS, TEST, GEB, SENS, ARCH, BER, NOT, DET, REA, DEV.
+These groups have no implemented, partial or planned control, so their controls are not listed individually (see the summary for counts): GC, STM, UMS, VRB, PERF, RISK, ASST, PERS, BES, DLS, TEST, GEB, SENS, ARCH, NOT, DET, REA, DEV.
 The full list is in `catalog/`.
 
