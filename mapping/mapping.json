@@ -293,7 +293,8 @@
   "KONF.8.1": {
     "status": "partial",
     "modules": ["modules/konf/8-1-update-monitoring.nix"],
-    "rationale": "system.autoUpgrade must be enabled; centrally pushed deployments (CI, colmena, deploy-rs) set the requirement exempt. autoUpgrade only finds updates that reach the flake lock file; bumping inputs is up to the user. Notifying administrators is not covered."
+    "tests": ["tests/konf-8-1.nix"],
+    "rationale": "method = \"autoUpgrade\" (default): system.autoUpgrade must be enabled; centrally pushed deployments (CI, colmena, deploy-rs) set the requirement exempt. autoUpgrade only finds updates that reach the flake lock file; bumping inputs is up to the user. method = \"notify\" (desktop profile): a systemd user timer warns in the journal and with a desktop notification once the nixpkgs revision of the running system is older than maxAge days (default 14); the guidance names notifying administrators and users as an alternative to automatic rollout. Not covered: comparison against upstream, inputs other than nixpkgs, notification by mail or ticket."
   },
   "KONF.8.2": {
     "status": "partial",

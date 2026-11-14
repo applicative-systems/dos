@@ -38,8 +38,9 @@ KONF.3.1 enables the TPM2 stack; on hardware without TPM, exempt it.
 `nixosProfiles.konf-normal-sdt-desktop` enables the same requirements, with the interpretations a graphical workstation needs:
 
 - KONF.3.8: removable media may be mounted by udisks2 (which GNOME, Plasma and fwupd need), but only `noexec,nosuid,nodev`, and users cannot request `exec`, `suid` or `dev`.
+- KONF.8.1: instead of requiring `system.autoUpgrade`, a user timer warns in the journal and with a desktop notification once the system's nixpkgs is older than `maxAge` days (default 14).
 
-It needs the same input as `konf-normal-sdt`. Settings that desktops commonly add:
+It needs the same input as `konf-normal-sdt`, except that KONF.8.1 no longer needs `system.autoUpgrade`. Settings that desktops commonly add:
 
 ```nix
 grundschutz.requirements = {
@@ -50,8 +51,10 @@ grundschutz.requirements = {
   "KONF.2.5".allowDirty = true; # rebuilding from an uncommitted working tree
   "KONF.6.4".privilegeEscalation = "run0";
 };
-# update without rebooting the machine under its user (KONF.8.1, KONF.8.2)
+# KONF.8.2: install updates without rebooting the machine under its user ...
 system.autoUpgrade.operation = "switch";
+# ... or, for machines updated by hand:
+# grundschutz.requirements."KONF.8.2".exempt = "updated manually via nixos-rebuild";
 ```
 
 ## Single requirements

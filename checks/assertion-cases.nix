@@ -76,6 +76,11 @@
   "KONF.7.15".networking.firewall.enable = false;
   "KONF.7.16".boot.kernel.sysctl."kernel.kptr_restrict" = 0;
   "KONF.8.1".system.autoUpgrade.enable = false;
+  # notify needs the nixpkgs date in the version suffix
+  "KONF.8.1/notify-no-date" = {
+    grundschutz.requirements."KONF.8.1".method = "notify";
+    system.nixos.versionSuffix = lib.mkForce "pre-git";
+  };
   # builds the update but never activates it
   "KONF.8.2".system.autoUpgrade = {
     enable = true;
