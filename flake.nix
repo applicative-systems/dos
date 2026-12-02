@@ -10,6 +10,7 @@
     zensical-flake = {
       url = "github:applicative-systems/zensical-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
     };
   };
 
