@@ -1,6 +1,6 @@
-# mkdocs-flake settings for the website (`nix build .#documentation`).
+# zensical-flake settings for the website (`nix build .#documentation`).
 # The hand-written pages live in documentation/docs/; the generated ones are
-# copied in before mkdocs runs:
+# copied in before zensical runs:
 #   requirements/  one page per requirement (packages.docs)
 #   options.md     NixOS option reference (packages.modules-markdown)
 #   status.md      docs/STATUS.md (packages.status)
@@ -10,10 +10,10 @@
 let
   repoBlob = "https://github.com/applicative-systems/dos/blob/main";
 
-  # mkdocs-flake splices the hook into `eval "..."`, so it only calls this script.
+  # zensical-flake splices the hook into `eval "..."`, so it only calls this script.
   addGeneratedPages = pkgs.writeShellScript "add-generated-pages" ''
     set -euo pipefail
-    # the mkdocs root is symlink-copied from the store: directories are read-only
+    # the documentation root is symlink-copied from the store: directories are read-only
     chmod -R u+w docs
 
     # replace the placeholders (store symlinks, not writable in place)
@@ -24,13 +24,13 @@ let
     cp ${../assets/dos-logo-gradient.svg} docs/assets/logo.svg
     cp ${self'.packages.docs}/[A-Z]*.[0-9]*.md docs/requirements/
     cp ${self'.packages.docs}/README.md docs/requirements/index.md
-    # awesome-pages: natural order (KONF.7.9 before KONF.7.10), groups A-Z
+    # awesome-nav: natural order (KONF.7.9 before KONF.7.10), groups A-Z
     {
       echo "title: Requirements"
       echo "nav:"
       echo "  - index.md"
       (cd docs/requirements && ls [A-Z]*.[0-9]*.md | sort -V | sed 's/^/  - /')
-    } > docs/requirements/.pages
+    } > docs/requirements/.nav.yml
 
     {
       printf -- "---\ndescription: \"Every option of the requirement modules: types, defaults and examples.\"\n---\n"
@@ -57,8 +57,8 @@ let
   '';
 in
 {
-  mkdocs-root = ../documentation;
+  root = ../documentation;
   strict = true;
-  # eval'd in the shell that runs mkdocs, so the export reaches it
-  mkdocs-preBuildHook = "${addGeneratedPages}; export SOCIAL_CARDS=true";
+  # eval'd in the shell that runs zensical, so the export reaches it
+  preBuildHook = "${addGeneratedPages}; export SOCIAL_CARDS=true";
 }

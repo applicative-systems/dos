@@ -20,29 +20,24 @@
         "type": "github"
       }
     },
-    "mkdocs-flake": {
+    "flake-parts_2": {
       "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
+        "nixpkgs-lib": [
+          "zensical-flake",
           "nixpkgs"
-        ],
-        "pyproject-build-systems": "pyproject-build-systems",
-        "pyproject-nix": "pyproject-nix",
-        "uv2nix": "uv2nix"
+        ]
       },
       "locked": {
-        "lastModified": 1794424743,
-        "narHash": "sha256-S1SnC8QmclxS5UET4rtmSPIiCO90ZH70e0y/gjrojjs=",
-        "owner": "applicative-systems",
-        "repo": "mkdocs-flake",
-        "rev": "3c33d4158778f64874c4cf89c7b403684b450a97",
+        "lastModified": 1793576659,
+        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
         "type": "github"
       },
       "original": {
-        "owner": "applicative-systems",
-        "repo": "mkdocs-flake",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
         "type": "github"
       }
     },
@@ -65,15 +60,15 @@
     "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
-          "mkdocs-flake",
+          "zensical-flake",
           "nixpkgs"
         ],
         "pyproject-nix": [
-          "mkdocs-flake",
+          "zensical-flake",
           "pyproject-nix"
         ],
         "uv2nix": [
-          "mkdocs-flake",
+          "zensical-flake",
           "uv2nix"
         ]
       },
@@ -94,7 +89,7 @@
     "pyproject-nix": {
       "inputs": {
         "nixpkgs": [
-          "mkdocs-flake",
+          "zensical-flake",
           "nixpkgs"
         ]
       },
@@ -115,18 +110,18 @@
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
-        "mkdocs-flake": "mkdocs-flake",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "zensical-flake": "zensical-flake"
       }
     },
     "uv2nix": {
       "inputs": {
         "nixpkgs": [
-          "mkdocs-flake",
+          "zensical-flake",
           "nixpkgs"
         ],
         "pyproject-nix": [
-          "mkdocs-flake",
+          "zensical-flake",
           "pyproject-nix"
         ]
       },
@@ -141,6 +136,30 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "zensical-flake": {
+      "inputs": {
+        "flake-parts": "flake-parts_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pyproject-build-systems": "pyproject-build-systems",
+        "pyproject-nix": "pyproject-nix",
+        "uv2nix": "uv2nix"
+      },
+      "locked": {
+        "lastModified": 1795691161,
+        "narHash": "sha256-mKOBYHYcPjjMUepaAIlu57a2fTRBzK0E3DQJBsR6mhk=",
+        "owner": "applicative-systems",
+        "repo": "zensical-flake",
+        "rev": "09f7e019b6bfb5e6fb064acd82922abcbfb51065",
+        "type": "github"
+      },
+      "original": {
+        "owner": "applicative-systems",
+        "repo": "zensical-flake",
         "type": "github"
       }
     }

@@ -1,5 +1,5 @@
 # Social card (link preview image) layout of the material social plugin.
-# Paths are relative to documentation/, where mkdocs runs.
+# Paths are relative to documentation/, where zensical runs.
 size: { width: 1200, height: 630 }
 
 definitions:

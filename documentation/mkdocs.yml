@@ -8,12 +8,9 @@ repo_name: applicative-systems/dos
 edit_uri: edit/main/documentation/docs
 copyright: Code MIT; BSI requirement texts CC BY-SA 4.0 (Bundesamt für Sicherheit in der Informationstechnik)
 
-hooks:
-  - hooks.py
-
 plugins:
-  # navigation order from .pages files (the requirement pages are generated)
-  - awesome-pages
+  # navigation order from .nav.yml files (the requirement pages are generated)
+  - awesome-nav
   - search
   # link preview images; only in the Nix build (fonts and logo are prepared
   # there, see nix/documentation.nix), not in watch-documentation
@@ -24,6 +21,8 @@ plugins:
 
 theme:
   name: material
+  # hides "edit this page" on the generated pages
+  custom_dir: overrides
   # symlink to assets/dos-logo-gradient.svg (copied in by the Nix build)
   logo: assets/logo.svg
   favicon: assets/logo.svg

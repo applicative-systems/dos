@@ -7,9 +7,8 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    mkdocs-flake = {
-      url = "github:applicative-systems/mkdocs-flake";
-      inputs.flake-parts.follows = "flake-parts";
+    zensical-flake = {
+      url = "github:applicative-systems/zensical-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -19,7 +18,7 @@
     inputs.flake-parts.lib.mkFlake { inherit inputs; } (
       { self, lib, ... }:
       {
-        imports = [ inputs.mkdocs-flake.flakeModules.default ];
+        imports = [ inputs.zensical-flake.flakeModules.default ];
 
         systems = [
           "x86_64-linux"
