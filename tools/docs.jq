@@ -3,17 +3,20 @@
 # (KONF): module details where there is one, otherwise why there is none.
 # Emits a stream of {file, text}; nix/packages.nix writes each one out.
 # Usage: jq -c --slurpfile m mapping/mapping.json --slurpfile o options.json \
-#   --slurpfile f facts.json -f tools/docs.jq catalog/Grundschutz++-resolved_catalog.json
+#   --slurpfile f facts.json -f tools/docs.jq Grundschutz++-resolved_catalog.json
 #   $f[0]: { declared: [id], profiles: { <name>: [id] } }
+# the readable ID (OSCAL ids are UUIDs)
+def ident: [.props[]? | select(.name == "label") | .value] | first;
+
 $m[0] as $map
 | $o[0] as $opts
 | $f[0] as $facts
 | [ .catalog.groups[] | . as $g | .. | objects
-    | select(has("parts") and has("props")) | . + {group: $g.id, groupTitle: $g.title} ]
+    | select(has("parts") and has("props")) | . + {id: ident, group: ($g | ident), groupTitle: $g.title} ]
 | map({key: .id, value: .}) | from_entries as $ctl
 
 | def prop($c; $n): [$c.props[] | select(.name == $n) | .value] | first;
-  # "{{ insert: param, konf.2.5-prm1 }}" -> the parameter's label, emphasized
+  # "{{ insert: param, _4bd1d437-… }}" -> the parameter's label, emphasized
   def params($c): . as $s
     | reduce ($c.params // [])[] as $p ($s; gsub("\\{\\{ *insert: *param, *\($p.id | gsub("\\."; "\\.")) *\\}\\}"; "_\($p.label)_"));
   def part($c; $n): [$c.parts[]? | select(.name == $n) | .prose] | first // "" | params($c);

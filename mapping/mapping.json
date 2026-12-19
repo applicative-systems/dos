@@ -1,504 +1,618 @@
 {
   "BER.3.12": {
+    "uuid": "de11e8f3-d1fa-4b11-a6b0-e0d327b42849",
     "status": "partial",
     "modules": ["modules/ber/3-12-inactivity-lock.nix"],
     "tests": ["tests/ber-3-12.nix"],
     "rationale": "Graphical sessions lock after `timeout` minutes (default 15, the upper end of the 5-15 minutes in the guidance), and users cannot change that: GNOME via locked dconf keys (idle-delay, lock-enabled, lock-delay 0), Plasma 6 via an immutable [$i] group in /etc/xdg/kscreenlockerrc (Autolock, Timeout, LockOnResume). A display manager without GNOME or Plasma fails evaluation. Not covered: text consoles and SSH sessions, other desktops started from the same display manager."
   },
   "KONF.1.1": {
+    "uuid": "88097b92-337f-4adf-b7b9-ebd62e78ce7f",
     "status": "manual",
     "rationale": "Process/policy for configuration management. The flake repo with review and CI is the technical foundation, but the policy itself is organizational."
   },
   "KONF.1.2": {
+    "uuid": "2cd0c200-73ef-4fb3-a7e9-244dcb477c1c",
     "status": "manual",
     "rationale": "Periodic review of the policies; organizational."
   },
   "KONF.1.3": {
+    "uuid": "b7e62d50-22e1-4900-a24e-33a3b84af297",
     "status": "manual",
     "rationale": "Documentation of config tools and their origin; flake.lock pins provenance, the documentation is organizational."
   },
   "KONF.1.4": {
+    "uuid": "ec046c76-92a1-4742-a056-4a11e51b2049",
     "status": "manual",
     "rationale": "Access restriction on configuration documentation (git repo permissions); outside the NixOS config."
   },
   "KONF.1.5": {
+    "uuid": "195fff6c-f5c2-466c-8a28-81b3167dad8d",
     "status": "manual",
     "rationale": "Secrets in config should be encrypted (sops-nix/agenix). Cannot be detected generically; KONF.2.3 already rejects plaintext user passwords."
   },
   "KONF.2.1": {
+    "uuid": "8bd05aba-b395-43cf-a38e-f4e8656df7c4",
     "status": "manual",
     "rationale": "The NixOS configuration is the documented baseline; documenting it is up to the user."
   },
   "KONF.2.2": {
+    "uuid": "e4570c64-4790-4a5c-95e4-4c168d447566",
     "status": "partial",
     "modules": ["modules/konf/2-2-cryptographic-algorithms.nix"],
     "tests": ["tests/konf-ssh.nix"],
     "rationale": "SSH only. The guidance defers to established algorithms; we use BSI TR-02102-4 (2026-01) tables 2-5 as that standard. sshd and the ssh client are limited to the listed key exchange, cipher, MAC and signature algorithms (OpenSSH names), host keys are ECDSA only, rekey after 1 GB/1 h. Consequences: Ed25519, Curve25519 and RSA are not in the TR and are rejected. restrictKeyTypes = false (with a warning) lifts the host key and public key type rules on both sides and keeps KEX, ciphers, MACs and rekeying, for hosts that must reach servers with Ed25519 host keys or keep existing Ed25519/RSA user keys. diffie-hellman-group15-sha512 has no OpenSSH equivalent. Encrypt-then-MAC HMAC variants and sk-ecdsa-sha2-nistp256 are accepted as the same primitives (our interpretation). Not covered: TLS and other protocols, disk encryption algorithms, DH group size in /etc/ssh/moduli."
   },
   "KONF.2.3": {
+    "uuid": "14a61781-67a3-41c7-9f73-89d5809ea2b0",
     "status": "partial",
     "modules": ["modules/konf/2-3-default-credentials.nix"],
     "tests": [],
     "rationale": "Plaintext passwords in the config are rejected. Well-known default hashes cannot be detected."
   },
   "KONF.2.4": {
+    "uuid": "24c072af-d71b-4d57-8b8f-119194e5cb8a",
     "status": "partial",
     "modules": ["modules/konf/2-4-disable-unneeded-functions.nix"],
     "tests": ["tests/konf-2-4.nix"],
     "rationale": "Disables Bluetooth, FireWire, rarely used network protocols/filesystems (kernel modules), avahi, printing and the default package set. List is a starting point, not exhaustive. Deviations via keepKernelModules and keepServices. Not covered: weak crypto algorithms (KONF.2.2), unneeded users, firmware features."
   },
   "KONF.2.5": {
+    "uuid": "a37d5c17-d296-4810-ac13-4a15e7b40e97",
     "status": "partial",
     "modules": ["modules/konf/2-5-configuration-review.nix"],
     "tests": ["tests/konf-2-5.nix"],
     "rationale": "The flake in git is the reference state and the system closure is immutable. Asserted: system.configurationRevision is set (nixos-version --configuration-revision) and not a dirty tree unless allowDirty. Not covered: mutable state outside the closure (/var, unmanaged /etc files, imperative changes) is not compared against the reference."
   },
   "KONF.2.6": {
+    "uuid": "c209d678-2ee3-48f9-8fce-016b4f49481c",
     "status": "not-applicable",
     "rationale": "Mobile devices; server scope."
   },
   "KONF.2.7": {
+    "uuid": "9b18fd2e-8300-49d5-b244-88df6674c5c6",
     "status": "manual",
     "rationale": "Level erhöht, optional (KANN). Sovereign tooling is a procurement decision."
   },
   "KONF.2.8": {
+    "uuid": "076ffb7b-6f9e-4f71-8752-cfaa290ee306",
     "status": "manual",
     "rationale": "Level erhöht, optional. Alternative admin access (e.g. serial/out-of-band) is deployment specific."
   },
   "KONF.2.9": {
+    "uuid": "8d460d82-f7db-42c5-b213-625df4381ff3",
     "status": "planned",
     "approach": "assert",
     "rationale": "Level erhöht. Assert Secure Boot is active (e.g. lanzaboote) when the option is available; exempt for VMs."
   },
   "KONF.3.1": {
+    "uuid": "5c63c101-f2d6-479c-963c-0280bd2fb8a7",
     "status": "partial",
     "modules": ["modules/konf/3-1-cryptographic-hardware-storage.nix"],
     "tests": ["tests/konf-3-1.nix"],
     "rationale": "A TPM 2.0 is the cryptographic hardware storage. The TPM2 stack (security.tpm2: udev rules, tss group owning /dev/tpmrm0) is enabled and asserted, so systemd-cryptenroll, systemd-creds and services can use it; the VM test uses an emulated TPM. Hardware or VMs without TPM set the requirement exempt. Not covered: whether a TPM is present and whether keys are actually stored in it (cannot be seen at evaluation time)."
   },
   "KONF.3.2": {
+    "uuid": "e760f62d-1c68-4665-b07b-5b2846550d59",
     "status": "partial",
     "modules": ["modules/konf/3-2-storage-encryption.nix"],
     "rationale": "At least one boot.initrd.luks.devices entry must exist (fileSystems.<n>.encrypted and disko LUKS layouts create one). Encryption invisible to the NixOS configuration (ZFS native, bcachefs, self-encrypting drives) is declared in otherEncryption. Unencrypted cloud volumes need an exemption. Not covered: that every persistent filesystem is on an encrypted device, and the LUKS cipher (TR-02102-1). Booting from LUKS is not VM-tested."
   },
   "KONF.3.3": {
+    "uuid": "f2184ae3-ca55-4b77-9727-46deb4b9d0ff",
     "status": "not-applicable",
     "rationale": "SIM/mobile connectivity; server scope."
   },
   "KONF.3.4": {
+    "uuid": "0984599f-2227-4f74-befe-5a1e11b656b0",
     "status": "not-applicable",
     "rationale": "Mobile devices."
   },
   "KONF.3.5": {
+    "uuid": "4a18939a-0972-4ac7-9584-18fffde38db6",
     "status": "not-applicable",
     "rationale": "Location determination, optional (KANN); not meaningful for servers."
   },
   "KONF.3.6": {
+    "uuid": "4757578a-1000-49e7-96fa-d91affa2c768",
     "status": "not-applicable",
     "rationale": "Mobile devices."
   },
   "KONF.3.7": {
+    "uuid": "e699dfd7-ecc7-4ca6-bce8-3cd1ba44804d",
     "status": "planned",
     "approach": "enforce",
     "rationale": "Restrict attached peripherals: services.usbguard and/or blacklist usb-storage. Needs an allowlist option per deployment."
   },
   "KONF.3.8": {
+    "uuid": "54314ee4-e904-4ae2-b348-7460f6ebb338",
     "status": "partial",
     "modules": ["modules/konf/3-8-removable-media.nix"],
     "tests": ["tests/konf-mounts-privileges.nix", "tests/konf-3-8.nix"],
     "rationale": "automount = \"off\" (default): disables automounters (udisks2, devmon, gvfs, autofs). automount = \"noexec\" (desktop profile): udisks2/gvfs may mount removable media, but only noexec,nosuid,nodev, and users cannot request exec, suid or dev; devmon and autofs stay off. Not covered: manual mounts by root are not forced to noexec."
   },
   "KONF.4.1": {
+    "uuid": "99b370b9-b48c-4f68-b88c-d44ef31f83e0",
     "status": "manual",
     "rationale": "Directory service attachment depends on the organization (SSSD/LDAP); not generically enforceable."
   },
   "KONF.4.2": {
+    "uuid": "490400dc-4769-4127-9869-720a3ce1585c",
     "status": "planned",
     "approach": "assert",
     "rationale": "Resolvers must be authorized. Plan: option listing allowed resolvers, assert networking.nameservers/resolved DNS is a subset."
   },
   "KONF.4.3": {
+    "uuid": "6fa4659a-8472-4d26-9f3b-a3edfa412a8c",
     "status": "partial",
     "modules": ["modules/konf/4-3-remote-maintenance-authentication.nix"],
     "tests": ["tests/konf-ssh.nix"],
     "rationale": "SSH only. Public key authentication only; password, keyboard-interactive, empty-password and host-based authentication are off. Other remote maintenance protocols (RDP, SNMP, vendor tools) are not covered."
   },
   "KONF.4.4": {
+    "uuid": "2e782e35-d708-49c3-b022-76616ae204be",
     "status": "partial",
     "modules": ["modules/konf/4-4-remote-maintenance-restriction.nix"],
     "tests": ["tests/konf-ssh.nix"],
     "rationale": "SSH only. No root login, login restricted to allowGroups (default wheel), TCP/agent/X11 forwarding, gateway ports and tunnels off unless allowForwarding is set. Deploy tools need a normal admin user with sudo instead of root. Lockout guard: evaluation fails if no user in allowGroups has an authorized key (ECDSA when KONF.2.2 is on)."
   },
   "KONF.4.5": {
+    "uuid": "92eee157-2b9b-4a80-8f17-4b124590d72f",
     "status": "partial",
     "modules": ["modules/konf/4-5-time-sources.nix"],
     "tests": ["tests/konf-4-5.nix"],
     "rationale": "Authorized time sources are listed in allowedTimeServers (no default). networking.timeServers and timesyncd NTP=/FallbackNTP= are set to it; timesyncd, chrony and ntpd are asserted to use only listed servers. Not covered: NTP servers from DHCP (networkd UseNTP, dhcpcd), ntpd-rs custom sources, authenticated NTP (NTS)."
   },
   "KONF.5.1": {
+    "uuid": "cc0d5002-8ef3-434c-b19f-15f0f226a6cb",
     "status": "partial",
     "modules": ["modules/konf/5-1-system-authentication.nix"],
     "tests": [],
     "rationale": "Every login must authenticate: users.allowNoPasswordLogin false, no console autologin, no user with an empty hashed password, no PAM service accepting empty passwords. The login PAM service is forced to false because NixOS enables it by default, and so is the Plasma 6 screen locker (PAM service kde) while Plasma is enabled. Covered by the eval assertion test and the profile check only: NixOS VM tests cannot enable it, since the test driver uses an empty root password. The screen lock is BER.3.12; MFA (BER.5.9) is not covered."
   },
   "KONF.5.2": {
+    "uuid": "71f7d8c3-4e50-45b8-a01a-5ee7b957d31b",
     "status": "manual",
     "rationale": "Guidance is about users being logged in with several identities at once; no config-level rule on a server. Revisit if desktop scope is added."
   },
   "KONF.6.1": {
+    "uuid": "cc6a9a9d-cb65-4e22-aad5-d93f73e522b8",
     "status": "planned",
     "approach": "enforce",
     "rationale": "Minimal privileges for applications: systemd sandboxing defaults for services we manage, plus AppArmor. Large; split per service later."
   },
   "KONF.6.2": {
+    "uuid": "ec10cb70-9101-4293-ab4c-92d57f84af77",
     "status": "deferred",
     "rationale": "File server role only; handle in a role-specific module (Samba/NFS)."
   },
   "KONF.6.3": {
+    "uuid": "1b90a130-be97-42bf-8d30-8458a1d743ee",
     "status": "not-applicable",
     "rationale": "Mobile kiosk mode."
   },
   "KONF.6.4": {
+    "uuid": "f129ae20-1423-4df0-a735-db8365592cd1",
     "status": "partial",
     "modules": ["modules/konf/6-4-privileged-functions.nix"],
     "tests": ["tests/konf-mounts-privileges.nix"],
     "rationale": "sudo executable only for group wheel, sudo asks wheel members for a password (opt-out allowPasswordlessSudo), su requires wheel. privilegeEscalation = run0 replaces sudo with systemd run0 (polkit, no setuid sudo). Not covered: role-based administration (KANN), inventory of setuid wrappers."
   },
   "KONF.6.5": {
+    "uuid": "ced10fd0-a74e-4376-8dac-f3381c6a9482",
     "status": "manual",
     "rationale": "Level erhöht, optional (KANN). Dynamic access control means context-dependent access decisions (device state, location, time, data classification) under a fixed policy. That is an identity/application-level mechanism; AppArmor or SELinux are static mandatory access control and do not implement it, so there is no generic NixOS setting for it."
   },
   "KONF.6.6": {
+    "uuid": "55e2c264-c09d-4967-83ab-f4430f898099",
     "status": "deferred",
     "rationale": "Application level."
   },
   "KONF.6.7": {
+    "uuid": "91968d63-7ef1-4625-a3a5-039c340577b1",
     "status": "deferred",
     "rationale": "Application level."
   },
   "KONF.6.8": {
+    "uuid": "342916fa-e073-4db3-906c-af2563081e6e",
     "status": "deferred",
     "rationale": "Web server role."
   },
   "KONF.6.9": {
+    "uuid": "c6624f60-f990-4900-84ef-747d5a6e81c6",
     "status": "deferred",
     "rationale": "Web server role."
   },
   "KONF.6.10": {
+    "uuid": "ce8d6ad1-d414-48a3-b273-50fa01fd2ee6",
     "status": "deferred",
     "rationale": "Web server role."
   },
   "KONF.6.11": {
+    "uuid": "80201ed2-a627-4240-86c1-0d91415f96b5",
     "status": "deferred",
     "rationale": "Web server role."
   },
   "KONF.6.12": {
+    "uuid": "862961f1-924d-4557-9f81-e31730162561",
     "status": "not-applicable",
     "rationale": "Video conferencing application."
   },
   "KONF.6.13": {
+    "uuid": "55dfbf64-f1f3-4765-a0d3-78f0a1f00654",
     "status": "deferred",
     "rationale": "Application level, optional."
   },
   "KONF.6.14": {
+    "uuid": "9b157336-4f35-43f5-90e2-704c00d452e5",
     "status": "not-applicable",
     "rationale": "Web browsers; server scope."
   },
   "KONF.6.15": {
+    "uuid": "2717f887-571c-4830-a5de-a87c44bbca23",
     "status": "not-applicable",
     "rationale": "Web browsers; server scope."
   },
   "KONF.6.16": {
+    "uuid": "55db7b45-c04c-42c6-b803-eacd27aee6c7",
     "status": "deferred",
     "rationale": "Virtualization hosts only; handle with a virtualization role."
   },
   "KONF.7.1": {
+    "uuid": "7356791e-0f8c-4f3a-82f9-37f55a2d66b2",
     "status": "planned",
     "approach": "enforce",
     "rationale": "Malware scanning on file access: ClamAV (services.clamav, on-access). Needs an agreed scope of paths."
   },
   "KONF.7.2": {
+    "uuid": "3fefd9d3-8925-4c08-b2b3-c92775b0279a",
     "status": "planned",
     "approach": "enforce",
     "rationale": "Regular scans: services.clamav.scanner with interval."
   },
   "KONF.7.3": {
+    "uuid": "c6ea1218-1fc7-472f-96e5-df42b2acafa9",
     "status": "planned",
     "approach": "enforce",
     "rationale": "Level erhöht. Host-based detection (auditd rules, AIDE); verify which options nixpkgs provides."
   },
   "KONF.7.4": {
+    "uuid": "e6dd6f93-4901-41bd-86ed-ba88ff5c5bf3",
     "status": "manual",
     "rationale": "Level erhöht. Network IDS is usually a separate system."
   },
   "KONF.7.5": {
+    "uuid": "a0afaca3-947c-4b5b-8bc0-c29f623075e0",
     "status": "planned",
     "approach": "assert",
     "rationale": "Alerting on malware findings. Assert a notification path (mail/webhook) is configured once 7.1/7.2 exist."
   },
   "KONF.7.6": {
+    "uuid": "9ec7a448-9f0e-45bb-b71d-537fe2ef7f0c",
     "status": "planned",
     "approach": "enforce",
     "rationale": "Automatic signature updates: services.clamav.updater."
   },
   "KONF.7.7": {
+    "uuid": "3cc8cb7f-eeb1-4d12-a87b-3081587e4b93",
     "status": "manual",
     "rationale": "Level erhöht. Periodic test of the scanner (EICAR); operational procedure."
   },
   "KONF.7.8": {
+    "uuid": "a86b7cf5-33c8-40b5-81cd-db942cc27b74",
     "status": "manual",
     "rationale": "Level erhöht. Multiple scan engines; product decision."
   },
   "KONF.7.9": {
+    "uuid": "6bb8fed8-6745-4b58-81cb-ddff66da28d9",
     "status": "partial",
     "modules": ["modules/konf/7-9-installation-restriction.nix"],
     "tests": ["tests/konf-7-9.nix"],
     "rationale": "Software is installed through the Nix daemon: nix.settings.allowed-users is limited to allowedUsers (default root and @wheel), and neither allowed-users nor trusted-users may contain \"*\". The system closure is read-only. Not covered: users downloading and running binaries in writable locations such as /home (see KONF.7.10)."
   },
   "KONF.7.10": {
+    "uuid": "02df7412-74de-45a2-abfd-aa8cf94ff93d",
     "status": "partial",
     "modules": ["modules/konf/7-10-execution-restriction.nix"],
     "tests": ["tests/konf-mounts-privileges.nix"],
     "rationale": "noexec,nosuid,nodev on /tmp (tmpfs), /var/tmp (bind mount) and /dev/shm. Opt-out via keepExec; Nix builds in /tmp need it. Not covered: application allowlisting (AppArmor/SELinux, code signing), data mounts such as /home or /srv (site specific)."
   },
   "KONF.7.11": {
+    "uuid": "8de44b0e-0241-4519-9dc3-e941800b4168",
     "status": "manual",
     "rationale": "Level erhöht. Library execution control; no standard NixOS mechanism."
   },
   "KONF.7.12": {
+    "uuid": "f835dc6a-5af1-424d-994a-219141d268d7",
     "status": "manual",
     "rationale": "Level erhöht. Script execution control; no standard NixOS mechanism."
   },
   "KONF.7.13": {
+    "uuid": "0d1bb274-a8e2-4fdb-a94e-25dd0565fab1",
     "status": "deferred",
     "rationale": "Level erhöht. Per-service systemd SystemCallFilter; part of per-service hardening (see 6.1)."
   },
   "KONF.7.14": {
+    "uuid": "276b2d5d-5317-4cc6-b106-c65c764da6f6",
     "status": "planned",
     "approach": "enforce",
     "rationale": "Module signature enforcement. NixOS kernels do not sign modules by default; investigate security.lockKernelModules and a signed-kernel option first."
   },
   "KONF.7.15": {
+    "uuid": "73cfb678-122c-4bca-a8b0-70673e70d285",
     "status": "partial",
     "modules": ["modules/konf/7-15-local-firewall.nix"],
     "tests": ["tests/konf-7-15.nix"],
     "rationale": "Host firewall is enabled and asserted. Outbound allowlisting is application-specific and not enforced."
   },
   "KONF.7.16": {
+    "uuid": "6056a588-6f3c-402e-a0ac-f1f169030659",
     "status": "implemented",
     "modules": ["modules/konf/7-16-anti-exploit.nix"],
     "tests": ["tests/konf-7-16.nix"],
     "rationale": "Interpretation: kernel exploit mitigations. Sysctl limits (kptr_restrict, dmesg_restrict, unprivileged BPF, BPF JIT hardening, ASLR, ptrace_scope, perf_event_paranoid), hardened boot parameters (slab_nomerge, init_on_alloc/free, page_alloc.shuffle, randomize_kstack_offset, vsyscall=none), page table isolation, kexec disabled. Contradicting user settings are reported via assertions."
   },
   "KONF.8.1": {
+    "uuid": "b26ab0d5-9daf-41e8-9b93-b8cfc58a2c4c",
     "status": "partial",
     "modules": ["modules/konf/8-1-update-monitoring.nix"],
     "tests": ["tests/konf-8-1.nix"],
     "rationale": "method = \"autoUpgrade\" (default): system.autoUpgrade must be enabled; centrally pushed deployments (CI, colmena, deploy-rs) set the requirement exempt. autoUpgrade only finds updates that reach the flake lock file; bumping inputs is up to the user. method = \"notify\" (desktop profile): a systemd user timer warns in the journal and with a desktop notification once the nixpkgs revision of the running system is older than maxAge days (default 14); the guidance names notifying administrators and users as an alternative to automatic rollout. Not covered: comparison against upstream, inputs other than nixpkgs, notification by mail or ticket."
   },
   "KONF.8.2": {
+    "uuid": "5a8998f1-d49f-45aa-8b08-7eafd9b17415",
     "status": "partial",
     "modules": ["modules/konf/8-2-automatic-updates.nix"],
     "rationale": "Applications are part of the NixOS closure, so system.autoUpgrade must be enabled and activate updates (operation switch, or boot with allowReboot). Not covered: software updated outside Nix (containers, language package managers), and updates only arrive once the lock file is bumped."
   },
   "KONF.9.1": {
+    "uuid": "d837fc6f-c113-445d-b8e5-021317d2ca90",
     "status": "planned",
     "approach": "assert",
     "rationale": "Guidance: limit storage for non-system services via quotas/separate filesystems. Plan: assert separate /var and /home mounts or quotas."
   },
   "KONF.9.2": {
+    "uuid": "3b0eb166-07b9-4b51-a1f5-75513b28015c",
     "status": "manual",
     "rationale": "Level erhöht. Host CPU limits for guests; part of virtualization role."
   },
   "KONF.9.3": {
+    "uuid": "bd64ca41-01df-48ba-85ea-3241017cf750",
     "status": "manual",
     "rationale": "Level erhöht. Redundant components for critical functions; architecture decision."
   },
   "KONF.10.1": {
+    "uuid": "23571325-0e60-4d28-96e1-ed57f794f790",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.10.2": {
+    "uuid": "94aac721-fbe3-44d0-a0ce-55ebded001ab",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.10.3": {
+    "uuid": "f154f8a8-8abb-4c9c-a3d8-f2d20d6fd339",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.10.4": {
+    "uuid": "990f4798-6926-41be-b09d-ee0162c530a0",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.10.5": {
+    "uuid": "7f01dfb0-75b6-4248-a852-16ebca5f1c45",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.11.1": {
+    "uuid": "6bcd486c-909c-424c-9f78-35ed96588a5c",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.11.2": {
+    "uuid": "eacb0d7c-4700-4717-8b2d-de2e57ba6248",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.11.3": {
+    "uuid": "24d7bd4d-9ae9-4871-b6da-4c5186351b46",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.11.4": {
+    "uuid": "951aea5d-e4c2-47c8-9a21-b1d00e3d499f",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.11.5": {
+    "uuid": "09f3cad1-7245-42f4-a62c-e48ce193ce8a",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.11.6": {
+    "uuid": "eca3e9a0-b7b5-4e74-9c3e-1108c268246e",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.11.7": {
+    "uuid": "e9c7f783-cc8f-499c-b556-8748f9420459",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.11.8": {
+    "uuid": "d3e4416f-e997-4aec-a45b-eade4316d896",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.1": {
+    "uuid": "4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.2": {
+    "uuid": "8e35ba9c-0926-4cef-bd95-ec79933a6ee2",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.3": {
+    "uuid": "77690b80-cd45-47dd-9540-b8de5d67cbbe",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.4": {
+    "uuid": "93d5129d-c905-439f-b7cf-2ddcd92fac5a",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.5": {
+    "uuid": "884ebdea-7054-48bf-932a-bb4f704baa8e",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.6": {
+    "uuid": "1eb77ea1-1c97-4027-9098-a874951b0f47",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.7": {
+    "uuid": "7ec374a6-4efc-45a4-b596-4e8fc1402daf",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.8": {
+    "uuid": "bbea53dc-e082-4ac7-80f7-a25e0bf04a76",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.9": {
+    "uuid": "46dd3e73-e1d5-4dee-9312-d52e9bb5c631",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.10": {
+    "uuid": "4ac2fe69-5f2d-47d8-acf7-2be1485f9f37",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.11": {
+    "uuid": "a06eca6b-f142-4808-b04d-c19adf178db4",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.12": {
+    "uuid": "31191a30-d1fd-4adf-a407-35e4fc782e79",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.13": {
+    "uuid": "0ef855ab-834e-405e-99f4-a1bca3f09d15",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.12.14": {
+    "uuid": "d3856d40-5869-4b06-812b-4cc966f96d80",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.1": {
+    "uuid": "0571ae85-f5f8-485c-b3d7-44f8ddfa2d58",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.2": {
+    "uuid": "04eaf9de-736e-4dfc-898e-04dc85fa36f0",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.3": {
+    "uuid": "0588d640-bda0-46d7-978e-6c742f098327",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.4": {
+    "uuid": "8cda47f9-692a-485d-bc73-a4c3b691c501",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.5": {
+    "uuid": "4eedf96c-42cf-4d3e-902f-f3efce1f533a",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.6": {
+    "uuid": "faf3fea5-b891-4d47-a2f7-74756b02a668",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.7": {
+    "uuid": "becbeefc-417d-42e4-b2a0-7a296c23fa9c",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.8": {
+    "uuid": "96dd928d-e5ac-47ec-a2a2-320ae0359e73",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.9": {
+    "uuid": "b4f12703-f0d8-400d-a979-933d7e29a833",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.10": {
+    "uuid": "ee341e2a-290d-4d5f-bf24-c95a265395f6",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.13.11": {
+    "uuid": "19e81bd5-20d6-41af-b172-5a3859738a62",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.14.1": {
+    "uuid": "99806244-514d-43e2-be34-4ac7ab0517ad",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.14.2": {
+    "uuid": "8cf919ad-46cd-4173-9def-7b84abd6f278",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.14.3": {
+    "uuid": "57cb3f3e-bb54-444c-a337-8f098ae085a2",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.14.4": {
+    "uuid": "f6f85541-a8ed-46ec-a1f7-ea0281519866",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.14.5": {
+    "uuid": "76f6f959-2505-43b4-9e22-3501e32bc0be",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.15.1": {
+    "uuid": "15596e08-6978-4e61-bf6c-63e24575788f",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.15.2": {
+    "uuid": "62f53764-d215-4e55-9ad1-7790922620af",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.15.3": {
+    "uuid": "51947077-3600-48fc-83b0-5d5ff343d706",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   },
   "KONF.15.4": {
+    "uuid": "6cf041a5-163d-4faa-b817-42b35ad681c2",
     "status": "deferred",
     "rationale": "Application- or service-specific (KONF.10 to KONF.15); to be handled in per-service/role modules."
   }

@@ -7,6 +7,12 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    # BSI Grundschutz++ catalog (OSCAL JSON, CC BY-SA 4.0); only checks and
+    # documentation read it (nix/packages.nix).
+    bsi-sdt = {
+      url = "github:BSI-Bund/Stand-der-Technik-Bibliothek";
+      flake = false;
+    };
     zensical-flake = {
       url = "github:applicative-systems/zensical-flake";
       inputs.nixpkgs.follows = "nixpkgs";

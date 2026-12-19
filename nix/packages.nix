@@ -9,16 +9,20 @@ let
   eval = helpers.evalSystem "x86_64-linux" [ self.nixosProfiles.konf-normal-sdt ];
   reqs = eval.config.grundschutz.requirements;
 
-  catalog = ../catalog/Grundschutz++-resolved_catalog.json;
+  # BSI Grundschutz++ catalog (flake input bsi-sdt, CC BY-SA 4.0)
+  catalog = "${self.inputs.bsi-sdt}/control_layer/Grundschutz++/Grundschutz++-resolved_catalog.json";
   mapping = ../mapping/mapping.json;
 
-  # { "KONF.2.2" = "Kryptographische Verfahren in IT-Systemen"; ... }:
-  # groups and controls nest arbitrarily deep.
+  # { "KONF.2.2" = "Kryptographische Verfahren in IT-Systemen"; ... }, keyed by
+  # the label prop (OSCAL ids are UUIDs): groups and controls nest arbitrarily deep.
   titles =
     let
       collect =
         node:
-        lib.optional (node ? id && node ? title) (lib.nameValuePair node.id node.title)
+        let
+          label = lib.findFirst (p: p.name == "label") null (node.props or [ ]);
+        in
+        lib.optional (label != null) (lib.nameValuePair label.value node.title)
         ++ lib.concatMap collect (node.groups or [ ] ++ node.controls or [ ]);
     in
     lib.listToAttrs (collect (lib.importJSON catalog).catalog);
@@ -62,6 +66,9 @@ let
   optionsDoc = mkOptionsDoc { };
 in
 {
+  # The catalog JSON as a store file (consistency check, tools/coverage.sh).
+  catalog = pkgs.runCommand "Grundschutz++-resolved_catalog.json" { } "cp ${catalog} $out";
+
   # NixOS option reference of all requirement modules, rendered by
   # nixosOptionsDoc; descriptions link to the requirement pages of the website.
   modules-markdown = (mkOptionsDoc { linkRequirements = true; }).optionsCommonMark;

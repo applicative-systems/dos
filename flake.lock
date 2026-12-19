@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "bsi-sdt": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797583692,
+        "narHash": "sha256-oSjqdk82vhrtOHZfMJclSCSGP/e9doQjYFDpCtEz3vU=",
+        "owner": "BSI-Bund",
+        "repo": "Stand-der-Technik-Bibliothek",
+        "rev": "6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "BSI-Bund",
+        "repo": "Stand-der-Technik-Bibliothek",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -88,6 +104,7 @@
     },
     "root": {
       "inputs": {
+        "bsi-sdt": "bsi-sdt",
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
         "zensical-flake": "zensical-flake"

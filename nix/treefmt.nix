@@ -50,9 +50,7 @@ pkgs.treefmt.withConfig {
           "*.yaml"
           "*.yml"
         ];
-        # Unmodified BSI data (CC BY-SA), must stay byte-identical.
         excludes = [
-          "catalog/*"
           "docs/STATUS.md" # generated
         ];
       };

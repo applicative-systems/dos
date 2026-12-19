@@ -6,13 +6,6 @@ precedence = "closest"
 SPDX-FileCopyrightText = "the grundschutz-nixos contributors"
 SPDX-License-Identifier = "MIT"
 
-# Later annotations win: BSI data is CC BY-SA 4.0.
-[[annotations]]
-path = "catalog/**"
-precedence = "override"
-SPDX-FileCopyrightText = "Bundesamt für Sicherheit in der Informationstechnik (BSI)"
-SPDX-License-Identifier = "CC-BY-SA-4.0"
-
 # The logo is the NixOS snowflake (nixos-artwork, CC BY 4.0), recoloured.
 [[annotations]]
 path = "assets/dos-logo*.svg"

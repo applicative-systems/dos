@@ -4,13 +4,29 @@
 #   $m[0]: mapping/mapping.json
 #   $c[0]: the BSI catalog
 # Prints one line per violation; no output means consistent.
+# Controls are identified by their props: "label" (KONF.7.10; the BSI renumbers
+# and reuses labels) and "alt-identifier" (a UUID that stays).
+def prop($n): [.props[] | select(.name == $n) | .value] | first;
+
 $f[0] as $f
 | $m[0] as $m
-| ([$c[0].catalog.groups[] | .. | objects | select(has("parts") and has("props"))
-    | {key: .id, value: ([.props[] | select(.name == "sec_level") | .value] | first)}]
-   | from_entries) as $level
+| [$c[0].catalog.groups[] | .. | objects | select(has("parts") and has("props"))] as $controls
+| ($controls | map({key: prop("label"), value: .}) | from_entries) as $byLabel
+| ($controls | map({key: prop("alt-identifier"), value: .}) | from_entries) as $byUuid
+| ($byLabel | map_values(prop("sec_level"))) as $level
 | ([$m[] | (.modules // [])[]]) as $mapped
 | (
+    # every mapping entry pins the control it was written for by uuid; a
+    # mismatch means the BSI renumbered or removed it
+    ($m | to_entries[] | .key as $id | .value.uuid as $u
+      | ($byLabel[$id] | if . then "\($id) is now \"\(.title)\"" else "\($id) no longer exists" end) as $now
+      | if $u == null then
+          "\($id) in mapping/mapping.json has no uuid (the control's alt-identifier, see tools/coverage.sh)"
+        elif $byUuid[$u] == null then
+          "\($id): the requirement pinned in mapping/mapping.json (uuid \($u)) was removed from the catalog; \($now)."
+        elif ($byUuid[$u] | prop("label")) != $id then
+          "\($id): the requirement pinned in mapping/mapping.json (uuid \($u), \"\($byUuid[$u].title)\") is now \($byUuid[$u] | prop("label")); \($now). Move the mapping entry (and module, options, tests) to the new ID, or set the new uuid if the new requirement is meant."
+        else empty end),
     # every module file is referenced by the mapping
     ($f.moduleFiles[] | select(. as $p | $mapped | index($p) | not)
       | "module \(.) is not referenced in mapping/mapping.json"),

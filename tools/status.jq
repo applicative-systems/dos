@@ -1,20 +1,22 @@
 # Renders docs/STATUS.md: every catalog control joined with mapping/mapping.json.
-# Usage: jq -r --slurpfile m mapping/mapping.json -f tools/status.jq catalog/Grundschutz++-resolved_catalog.json
+# Usage: jq -r --slurpfile m mapping/mapping.json -f tools/status.jq Grundschutz++-resolved_catalog.json
 def statuses: ["implemented", "partial", "planned", "manual", "not-applicable", "deferred", "unmapped"];
 def esc: gsub("\\|"; "\\|") | gsub("\n"; " ");
 def links: if length == 0 then "" else map("[`\(.)`](../\(.))") | join("<br>") end;
+# the readable ID (OSCAL ids are UUIDs)
+def ident: [.props[]? | select(.name == "label") | .value] | first;
 
 $m[0] as $map
 | [ .catalog.groups[] | . as $g
     | [ .. | objects
-        | select(has("parts") and has("props") and (.id | test("^[A-Z]+\\.[0-9]+\\.[0-9]+$"))) ]
-    | map({
-        g: $g.id, gt: $g.title, id: .id, title: .title,
+        | select(has("parts") and has("props") and (ident | test("^[A-Z]+\\.[0-9]+\\.[0-9]+$"))) ]
+    | map(ident as $id | {
+        g: ($g | ident), gt: $g.title, id: $id, title: .title,
         level: ([.props[] | select(.name == "sec_level") | .value] | first),
-        st: ($map[.id].status // "unmapped"),
-        mods: ($map[.id].modules // []),
-        tests: ($map[.id].tests // []),
-        why: ($map[.id].rationale // "")
+        st: ($map[$id].status // "unmapped"),
+        mods: ($map[$id].modules // []),
+        tests: ($map[$id].tests // []),
+        why: ($map[$id].rationale // "")
       })
   ] | flatten as $rows
 | ($rows | map(.id)) as $ids
@@ -33,7 +35,7 @@ $m[0] as $map
   "",
   "# Requirement status",
   "",
-  "Generated from `catalog/` (BSI Grundschutz++, CC BY-SA 4.0) and `mapping/mapping.json`. Do not edit; run `tools/update-status.sh`.",
+  "Generated from the BSI Grundschutz++ catalog (flake input `bsi-sdt`, CC BY-SA 4.0) and `mapping/mapping.json`. Do not edit; run `tools/update-status.sh`.",
   "Controls without a mapping entry are `unmapped` (not yet triaged). Only groups with something implemented, partial or planned get a table. This is our interpretation, not an official BSI statement.",
   "",
   "## Summary",
@@ -55,7 +57,7 @@ $m[0] as $map
       "## Groups without a table",
       "",
       "These groups have no implemented, partial or planned control, so their controls are not listed individually (see the summary for counts): " + ($hidden | join(", ")) + ".",
-      "The full list is in `catalog/`.",
+      "The full list is in the [catalog](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek).",
       ""
     else empty end ),
   ( if ($orphans | length) > 0 then

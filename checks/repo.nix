@@ -57,7 +57,7 @@
       jq -n -r \
         --slurpfile f ${facts} \
         --slurpfile m ${../mapping/mapping.json} \
-        --slurpfile c ${../catalog/Grundschutz++-resolved_catalog.json} \
+        --slurpfile c ${self.packages.${system}.catalog} \
         -f ${../tools/consistency.jq} > errors
       if [ -s errors ]; then cat errors; exit 1; fi
       touch $out
