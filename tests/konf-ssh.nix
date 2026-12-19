@@ -69,6 +69,8 @@ let
         };
         root = {
           hashedPassword = lib.mkForce "*";
+          # the test driver sets an empty hashedPasswordFile, which would win
+          hashedPasswordFile = lib.mkForce null;
           openssh.authorizedKeys.keys = authorized;
         };
       };
