@@ -1,3 +1,7 @@
+<p align="center" markdown>
+![Deutschland-OS logo](assets/logo.svg){ width="320" }
+</p>
+
 # Deutschland-OS
 
 NixOS modules that implement our interpretation of BSI **Grundschutz++** requirements.
