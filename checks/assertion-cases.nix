@@ -6,6 +6,13 @@
 {
   # a display manager without GNOME or Plasma: nothing would lock the screen
   "BER.3.12".services.displayManager.enable = true;
+  # requirements covered by other requirements: the covering one is exempted,
+  # disabled, or (BER.5.4) its key type rule is lifted
+  "BER.5.4".grundschutz.requirements."KONF.2.2".exempt = "test";
+  "BER.5.4/key-types".grundschutz.requirements."KONF.2.2".restrictKeyTypes = false;
+  "BER.5.6".grundschutz.requirements."KONF.5.1".enable = false;
+  "BER.7.8".grundschutz.requirements."KONF.2.2".exempt = "test";
+  "DET.5.11".grundschutz.requirements."KONF.8.1".exempt = "updates are pushed by CI";
   "KONF.2.2".services.openssh = {
     enable = true;
     settings.Ciphers = [ "3des-cbc" ];

@@ -6,6 +6,52 @@
     "tests": ["tests/ber-3-12.nix"],
     "rationale": "Graphical sessions lock after `timeout` minutes (default 15, the upper end of the 5-15 minutes in the guidance), and users cannot change that: GNOME via locked dconf keys (idle-delay, lock-enabled, lock-delay 0), Plasma 6 via an immutable [$i] group in /etc/xdg/kscreenlockerrc (Autolock, Timeout, LockOnResume). A display manager without GNOME or Plasma fails evaluation. Not covered: text consoles and SSH sessions, other desktops started from the same display manager."
   },
+  "BER.5.4": {
+    "uuid": "88946245-3ccb-4e9f-88f3-0b8c60e417e5",
+    "status": "partial",
+    "modules": [
+      "modules/ber/5-4-established-cryptography.nix",
+      "modules/konf/2-2-cryptographic-algorithms.nix"
+    ],
+    "tests": ["tests/konf-ssh.nix"],
+    "rationale": "SSH only, through KONF.2.2: BSI TR-02102-4 is the recognized standard, and the key types of SSH host and user keys are limited to ECDSA. Enables KONF.2.2 and fails evaluation while KONF.2.2 is disabled, exempted or has restrictKeyTypes = false (Ed25519 and RSA are not in the TR). Not covered: password hashes, X.509 certificates, FIDO2/passkeys, API tokens."
+  },
+  "BER.5.6": {
+    "uuid": "7e0edf55-22d6-42d8-973f-d3f8635a0913",
+    "status": "partial",
+    "modules": [
+      "modules/ber/5-6-preconfigured-credentials.nix",
+      "modules/konf/2-3-default-credentials.nix",
+      "modules/konf/5-1-system-authentication.nix"
+    ],
+    "tests": [],
+    "rationale": "NixOS has no vendor default accounts. Preconfigured credentials are passwords written into the configuration (KONF.2.3 rejects them) and accounts without a password (KONF.5.1 rejects them). Enables both and fails evaluation while one of them is disabled or exempted. Not covered: well-known password hashes, preinstalled keys or certificates."
+  },
+  "BER.7.6": {
+    "uuid": "88e6ce16-583d-40b4-a0cc-8a31bbb8c62c",
+    "status": "manual",
+    "rationale": "Moving private or secret keys between systems (e.g. as PKCS#12 files) is an operational procedure the NixOS configuration does not see. Keys NixOS generates itself, such as SSH host keys, stay on the host."
+  },
+  "BER.7.8": {
+    "uuid": "efea2ba5-e5b5-4344-9341-b87340dab114",
+    "status": "partial",
+    "modules": [
+      "modules/ber/7-8-key-usage-algorithms.nix",
+      "modules/konf/2-2-cryptographic-algorithms.nix"
+    ],
+    "tests": ["tests/konf-ssh.nix"],
+    "rationale": "SSH only, through KONF.2.2: key exchange, ciphers, MACs and signature algorithms of sshd and the ssh client follow BSI TR-02102-4. Enables KONF.2.2 and fails evaluation while it is disabled or exempted. With KONF.2.2 restrictKeyTypes = false, Ed25519 and RSA keys still sign (BER.5.4 rejects that). Not covered: TLS, disk encryption, GnuPG."
+  },
+  "DET.5.11": {
+    "uuid": "d652bc78-8f87-42ef-a52a-7bdd9a43212f",
+    "status": "partial",
+    "modules": [
+      "modules/det/5-11-update-status-monitoring.nix",
+      "modules/konf/8-1-update-monitoring.nix"
+    ],
+    "tests": ["tests/konf-8-1.nix"],
+    "rationale": "KONF.8.1 is the automated mechanism: system.autoUpgrade checks the configured flake for a new revision (method autoUpgrade), or a timer warns once nixpkgs is older than maxAge days (method notify). Enables KONF.8.1 and fails evaluation while it is disabled or exempted; hosts whose updates are pushed centrally exempt both and name the monitoring of that process. Not covered: fleet-wide patch metrics (mean time to patch, share of patched systems)."
+  },
   "KONF.1.1": {
     "uuid": "88097b92-337f-4adf-b7b9-ebd62e78ce7f",
     "status": "manual",
@@ -66,8 +112,8 @@
   },
   "KONF.2.6": {
     "uuid": "c209d678-2ee3-48f9-8fce-016b4f49481c",
-    "status": "not-applicable",
-    "rationale": "Mobile devices; server scope."
+    "status": "manual",
+    "rationale": "Applies to laptops, which the catalog counts as mobile devices (KONF.3.4 guidance), since the desktop profile covers them. MDM products do not manage NixOS; the equivalent central management is the flake repository with pull (system.autoUpgrade, KONF.8.2) or push deployment (colmena, deploy-rs). Choosing and operating it is organizational."
   },
   "KONF.2.7": {
     "uuid": "9b18fd2e-8300-49d5-b244-88df6674c5c6",
@@ -100,23 +146,23 @@
   },
   "KONF.3.3": {
     "uuid": "f2184ae3-ca55-4b77-9727-46deb4b9d0ff",
-    "status": "not-applicable",
-    "rationale": "SIM/mobile connectivity; server scope."
+    "status": "manual",
+    "rationale": "Applies to every system with a cellular modem or eSIM, e.g. laptops with WWAN; the guidance includes stationary systems. The PIN is stored on the SIM card and set with the provider's tools or mmcli; the NixOS configuration cannot check it."
   },
   "KONF.3.4": {
     "uuid": "0984599f-2227-4f74-befe-5a1e11b656b0",
-    "status": "not-applicable",
-    "rationale": "Mobile devices."
+    "status": "manual",
+    "rationale": "Level erhöht, optional (KANN). Cable locks and similar for laptops and workstations; a physical measure outside the configuration."
   },
   "KONF.3.5": {
     "uuid": "4a18939a-0972-4ac7-9584-18fffde38db6",
-    "status": "not-applicable",
-    "rationale": "Location determination, optional (KANN); not meaningful for servers."
+    "status": "manual",
+    "rationale": "Level erhöht, optional (KANN). Locating a device remotely needs an agent that reports to a central service; geoclue only gives the location to local applications. Deployment specific."
   },
   "KONF.3.6": {
     "uuid": "4757578a-1000-49e7-96fa-d91affa2c768",
-    "status": "not-applicable",
-    "rationale": "Mobile devices."
+    "status": "manual",
+    "rationale": "Level erhöht, optional (KANN). Applies to laptops; the guidance exempts stationary devices. NixOS has no remote wipe or lock agent; such a function is a product or deployment decision. With KONF.3.2, the data of a lost laptop is encrypted at rest."
   },
   "KONF.3.7": {
     "uuid": "e699dfd7-ecc7-4ca6-bce8-3cd1ba44804d",
@@ -172,8 +218,8 @@
   },
   "KONF.5.2": {
     "uuid": "71f7d8c3-4e50-45b8-a01a-5ee7b957d31b",
-    "status": "manual",
-    "rationale": "Guidance is about users being logged in with several identities at once; no config-level rule on a server. Revisit if desktop scope is added."
+    "status": "planned",
+    "rationale": "Relevant for the desktop profile: one person logged in under several accounts at once is what fast user switching allows. Plan: disable user switching in GNOME (locked dconf key org/gnome/desktop/lockdown/disable-user-switching) and Plasma (kdeglobals [KDE Action Restrictions] action/switch_user=false), like BER.3.12 does for the screen lock. On servers, administrators change accounts with sudo/run0 (KONF.6.4), which this requirement does not target."
   },
   "KONF.6.1": {
     "uuid": "cc6a9a9d-cb65-4e22-aad5-d93f73e522b8",
@@ -188,8 +234,8 @@
   },
   "KONF.6.3": {
     "uuid": "1b90a130-be97-42bf-8d30-8458a1d743ee",
-    "status": "not-applicable",
-    "rationale": "Mobile kiosk mode."
+    "status": "manual",
+    "rationale": "Level erhöht, optional (KANN). Applies to laptops, which the catalog counts as mobile devices. Resetting a device to a defined state after each use is possible on NixOS with a tmpfs root or home (e.g. impermanence) for a guest account; whether a device is used that way is a deployment decision."
   },
   "KONF.6.4": {
     "uuid": "f129ae20-1423-4df0-a735-db8365592cd1",
@@ -245,13 +291,13 @@
   },
   "KONF.6.14": {
     "uuid": "9b157336-4f35-43f5-90e2-704c00d452e5",
-    "status": "not-applicable",
-    "rationale": "Web browsers; server scope."
+    "status": "planned",
+    "rationale": "Relevant for the desktop profile. Firefox and Chromium sandbox their processes by default on Linux (seccomp-bpf, namespaces). Plan: keep that from being switched off: lock the Firefox sandbox preferences through programs.firefox policies, and assert that unprivileged user namespaces, which the Chromium sandbox needs, stay available."
   },
   "KONF.6.15": {
     "uuid": "2717f887-571c-4830-a5de-a87c44bbca23",
-    "status": "not-applicable",
-    "rationale": "Web browsers; server scope."
+    "status": "manual",
+    "rationale": "Level erhöht, optional (KANN). A virtualized browser environment (e.g. ReCoBS) runs on separate infrastructure; the client only gets a viewer."
   },
   "KONF.6.16": {
     "uuid": "55db7b45-c04c-42c6-b803-eacd27aee6c7",

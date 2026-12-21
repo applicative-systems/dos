@@ -1,4 +1,4 @@
-# Enables all implemented KONF requirements of level "normal-SdT".
+# Enables all implemented requirements of level "normal-SdT".
 # Note: the SSH requirements follow BSI TR-02102-4, which does not list
 # Ed25519 or RSA; with sshd enabled, users need ECDSA keys (see KONF.2.2).
 # KONF.6.4 makes sudo ask for a password, so admin users need a password hash
@@ -9,7 +9,11 @@
 # - KONF.3.2: LUKS (boot.initrd.luks.devices) or otherEncryption, e.g. for ZFS
 # - KONF.4.5: grundschutz.requirements."KONF.4.5".allowedTimeServers
 # - KONF.8.1/8.2: system.autoUpgrade.enable; exempt both if updates are pushed
-#   centrally (CI, colmena, deploy-rs)
+#   centrally (CI, colmena, deploy-rs), and DET.5.11 too (see below)
+# BER.5.4, BER.5.6, BER.7.8 and DET.5.11 are covered by KONF modules
+# (lib/mkCoveredRequirement.nix): they enable them and fail while one is
+# disabled or exempted, so a deviation is stated under both IDs. BER.5.4 also
+# fails with KONF.2.2 restrictKeyTypes = false.
 # KONF.3.1 enables the TPM2 stack; exempt it on hardware without TPM.
 # KONF.7.9 limits the Nix daemon to root and wheel.
 # BER.3.12 locks GNOME/Plasma sessions after 15 idle minutes (timeout); other
@@ -38,5 +42,9 @@
     "KONF.8.2".enable = lib.mkDefault true;
     # BER.3.12 only acts on graphical sessions (GNOME, Plasma 6).
     "BER.3.12".enable = lib.mkDefault true;
+    "BER.5.4".enable = lib.mkDefault true;
+    "BER.5.6".enable = lib.mkDefault true;
+    "BER.7.8".enable = lib.mkDefault true;
+    "DET.5.11".enable = lib.mkDefault true;
   };
 }

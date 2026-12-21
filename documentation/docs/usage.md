@@ -23,15 +23,19 @@ Add the flake as an input and import a profile, or single requirement modules.
 
 ## Profiles
 
-`nixosProfiles.konf-normal-sdt` enables every implemented KONF requirement of level `normal-SdT`.
+`nixosProfiles.konf-normal-sdt` enables every implemented requirement of level `normal-SdT`.
 Some requirements need input that only you can provide, or they fail evaluation:
 
 - KONF.2.5: `system.configurationRevision`, e.g. `self.rev or self.dirtyRev or null`
 - KONF.3.2: LUKS-encrypted storage (`boot.initrd.luks.devices`), or a description of other encryption such as ZFS native encryption in `grundschutz.requirements."KONF.3.2".otherEncryption`
 - KONF.4.5: `grundschutz.requirements."KONF.4.5".allowedTimeServers`
-- KONF.8.1 and KONF.8.2: `system.autoUpgrade.enable`, or an exemption if updates are rolled out centrally (CI, colmena, deploy-rs)
+- KONF.8.1 and KONF.8.2: `system.autoUpgrade.enable`, or an exemption if updates are rolled out centrally (CI, colmena, deploy-rs); then exempt DET.5.11 as well (see below)
 
 KONF.3.1 enables the TPM2 stack; on hardware without TPM, exempt it.
+
+Some requirements are covered by the module of another one: DET.5.11 by KONF.8.1, BER.5.4 and BER.7.8 by KONF.2.2, BER.5.6 by KONF.2.3 and KONF.5.1.
+They switch the covering requirement on, and evaluation fails while it is disabled or exempted, so a deviation is stated under both IDs.
+BER.5.4 also fails while `"KONF.2.2".restrictKeyTypes = false`, because it is about the key types themselves.
 
 ### Desktops and laptops
 
@@ -47,6 +51,7 @@ grundschutz.requirements = {
   # keep KEX/cipher/MAC rules, allow Ed25519/RSA host and user keys
   # (most servers you connect to, GitHub included, use Ed25519 host keys)
   "KONF.2.2".restrictKeyTypes = false;
+  "BER.5.4".exempt = "Ed25519/RSA SSH keys accepted, KONF.2.2 restrictKeyTypes = false";
   "KONF.2.4".keepServices = [ "bluetooth" "printing" "avahi" ];
   "KONF.2.5".allowDirty = true; # rebuilding from an uncommitted working tree
   "KONF.6.4".privilegeEscalation = "run0";

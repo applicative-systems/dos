@@ -15,7 +15,7 @@
         self.nixosModules.default
         { grundschutz.requirements."KONF.7.16".enable = true; }
       ];
-      failed = helpers.failedAssertions "KONF." eval;
+      failed = helpers.failedRequirementAssertions eval;
     in
     assert lib.assertMsg (!(builtins.elem "pti=on" eval.config.boot.kernelParams)) "pti=on on aarch64";
     assert lib.assertMsg (failed == [ ]) (lib.concatStringsSep "\n" failed);
@@ -31,7 +31,7 @@
           services.desktopManager.plasma6.enable = true;
         }
       ];
-      failed = helpers.failedAssertions "KONF." eval;
+      failed = helpers.failedRequirementAssertions eval;
     in
     assert lib.assertMsg (failed == [ ]) (lib.concatStringsSep "\n" failed);
     assert lib.assertMsg (
@@ -39,7 +39,7 @@
     ) "kde accepts empty passwords";
     pkgs.runCommand "konf-5-1-plasma" { } "touch $out";
 
-  # The whole profile must evaluate without any KONF assertion firing on an
+  # The whole profile must evaluate without any requirement assertion firing on an
   # ordinary configuration: requirements must not contradict each other.
   profile-konf-normal-sdt =
     let
@@ -65,7 +65,7 @@
           };
         }
       ];
-      failed = helpers.failedAssertions "KONF." eval;
+      failed = helpers.failedRequirementAssertions eval;
     in
     assert lib.assertMsg (failed == [ ]) (lib.concatStringsSep "\n" failed);
     pkgs.runCommand "profile-konf-normal-sdt" { } "touch $out";
@@ -100,7 +100,7 @@
           };
         }
       ];
-      failed = helpers.failedAssertions "KONF." eval;
+      failed = helpers.failedRequirementAssertions eval;
       udisks = eval.config.services.udisks2;
     in
     assert lib.assertMsg (failed == [ ]) (lib.concatStringsSep "\n" failed);
@@ -134,7 +134,7 @@
             };
           }
         ];
-        failed = helpers.failedAssertions "KONF." eval;
+        failed = helpers.failedRequirementAssertions eval;
       in
       lib.nameValuePair name (
         assert lib.assertMsg (failed == [ ]) (lib.concatStringsSep "\n" failed);

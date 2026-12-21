@@ -68,7 +68,7 @@ $m[0] as $map
     "| partial | a module enforces part of it; the page says what is missing |",
     "| planned | a module is planned, not written yet |",
     "| manual | organizational or site-specific; no module can check it |",
-    "| not-applicable | does not apply to NixOS servers (e.g. mobile devices) |",
+    "| not-applicable | does not apply to NixOS systems |",
     "| deferred | belongs in a role- or application-specific module, not here |",
     "| unmapped | not assessed yet |"
   ];
